@@ -10,6 +10,7 @@ Source0:	https://github.com/lincity-ng/lincity-ng/releases/download/lincity-ng-%
 #Patch0:       https://github.com/lincity-ng/lincity-ng/pull/160.patch
 
 BuildRequires: cmake
+BuildRequires: ninja
 BuildRequires: pkgconfig(dri)
 BuildRequires: pkgconfig(fmt)
 BuildRequires: pkgconfig(libgcrypt)
@@ -46,18 +47,17 @@ a new iso-3D graphics engine, with a completely redone and modern GUI.
 sed -i 's|-unknown)|-%{release})|' CMakeLists.txt
 
 %build
-export CC=gcc
-export CXX=g++
 %cmake -DCMAKE_INSTALL_BINDIR=%{_bindir} \
        -DCMAKE_INSTALL_APPDATADIR=%{_datadir}/%{name} \
        -DCMAKE_INSTALL_MANDIR=%{_mandir}/man6 \
        -DFULL_PROJECT_VERSION=%{version}-%{release} \
        -DBUILD_SHARED_LIBS:BOOL=OFF \
-       -DCMAKE_POSITION_INDEPENDENT_CODE:BOOL=ON
-%make_build
+       -DCMAKE_POSITION_INDEPENDENT_CODE:BOOL=ON \
+       -G Ninja
+%ninja_build
 
 %install
-%make_install -C build
+%ninja_install -C build
 
 # Use font from system, instead bundled by game
 ln -fs %{_datadir}/fonts/TTF/dejavu/DejaVuSans.ttf %{buildroot}%{_datadir}/%{name}/fonts/sans.ttf
