@@ -10,7 +10,7 @@ Source0:	https://github.com/lincity-ng/lincity-ng/releases/download/lincity-ng-%
 #Patch0:       https://github.com/lincity-ng/lincity-ng/pull/160.patch
 
 BuildRequires: cmake
-BuildRequires: ninja
+BuildRequires: make
 BuildRequires: pkgconfig(dri)
 BuildRequires: pkgconfig(fmt)
 BuildRequires: pkgconfig(libgcrypt)
@@ -53,11 +53,11 @@ sed -i 's|-unknown)|-%{release})|' CMakeLists.txt
        -DFULL_PROJECT_VERSION=%{version}-%{release} \
        -DBUILD_SHARED_LIBS:BOOL=OFF \
        -DCMAKE_POSITION_INDEPENDENT_CODE:BOOL=ON \
-       -G Ninja
-%ninja_build
+       -G "Unix Makefiles"
+%make_build
 
 %install
-%ninja_install -C build
+%make_install -C build
 
 # Use font from system, instead bundled by game
 ln -fs %{_datadir}/fonts/TTF/dejavu/DejaVuSans.ttf %{buildroot}%{_datadir}/%{name}/fonts/sans.ttf
