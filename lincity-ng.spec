@@ -10,8 +10,8 @@ Group:		Games/Strategy
 Version:	2.14.2
 Release:	2
 Source0:	https://github.com/lincity-ng/lincity-ng/releases/download/lincity-ng-%{version}/lincity-ng-%{version}-Source.tar.gz
-# Fix build: CPack readme resource file: "README.md" could not be found.
-#Patch0:       https://github.com/lincity-ng/lincity-ng/pull/160.patch
+# Explicit instantiations were before the out-of-line Option methods.
+Patch0:	lincity-ng-config-option-instantiate.patch
 
 BuildRequires: cmake
 BuildRequires: make
