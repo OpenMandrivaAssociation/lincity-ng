@@ -1,3 +1,7 @@
+# LTO drops Config::Option<T> implicit instantiations at link time
+%global _lto_cflags %{nil}
+%global optflags %{optflags} -fno-lto
+
 Summary:	Lincity - A City Simulation Game
 Name:		lincity-ng
 License:	GPLv2+
