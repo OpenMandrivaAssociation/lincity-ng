@@ -7,8 +7,8 @@ Name:		lincity-ng
 License:	GPLv2+
 URL:		https://lincity-ng.berlios.de/
 Group:		Games/Strategy
-Version:	2.14.2
-Release:	2
+Version:	2.15.0
+Release:	1
 Source0:	https://github.com/lincity-ng/lincity-ng/releases/download/lincity-ng-%{version}/lincity-ng-%{version}-Source.tar.gz
 # Explicit instantiations were before the out-of-line Option methods.
 Patch0:	lincity-ng-config-option-instantiate.patch
