@@ -11,7 +11,7 @@ Version:	2.15.0
 Release:	1
 Source0:	https://github.com/lincity-ng/lincity-ng/releases/download/lincity-ng-%{version}/lincity-ng-%{version}-Source.tar.gz
 # Explicit instantiations were before the out-of-line Option methods.
-Patch0:	lincity-ng-config-option-instantiate.patch
+#Patch0:	lincity-ng-config-option-instantiate.patch
 
 BuildRequires: cmake
 BuildRequires: make
