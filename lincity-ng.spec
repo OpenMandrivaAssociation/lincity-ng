@@ -8,7 +8,7 @@ License:	GPLv2+
 URL:		https://lincity-ng.berlios.de/
 Group:		Games/Strategy
 Version:	2.15.0
-Release:	1
+Release:	11
 Source0:	https://github.com/lincity-ng/lincity-ng/releases/download/lincity-ng-%{version}/lincity-ng-%{version}-Source.tar.gz
 # Explicit instantiations were before the out-of-line Option methods.
 #Patch0:	lincity-ng-config-option-instantiate.patch
@@ -22,17 +22,16 @@ BuildRequires: pkgconfig(liblzma)
 BuildRequires: pkgconfig(libxml-2.0)
 BuildRequires: pkgconfig(libxml++-5.0)
 BuildRequires: pkgconfig(libxslt)
-BuildRequires: pkgconfig(sdl2)
-BuildRequires: pkgconfig(SDL2_mixer)
-BuildRequires: pkgconfig(SDL2_image)
-BuildRequires: pkgconfig(SDL2_ttf)
-BuildRequires: pkgconfig(SDL2_gfx)
+BuildRequires: pkgconfig(sdl3)
+BuildRequires: pkgconfig(sdl3-image)
+BuildRequires: pkgconfig(sdl3-mixer)
+BuildRequires: pkgconfig(sdl3-ttf)
 BuildRequires: pkgconfig(physfs)
 BuildRequires: pkgconfig(zlib)
 # for compress .wav files
 BuildRequires: vorbis-tools
 BuildRequires: xsltproc
-BuildRequires: libxml2-utils
+BuildRequires: libxml2-utils >= 2.15.0
 
 Obsoletes:	lincity
 Provides:	lincity
@@ -70,6 +69,9 @@ ln -fs %{_datadir}/fonts/TTF/dejavu/DejaVuSans.ttf %{buildroot}%{_datadir}/%{nam
 %doc CHANGELOG.md README.md
 %doc %{_datadir}/doc/lincity-ng/COPYING*
 %doc %{_datadir}/doc/lincity-ng/CONTRIBUTING.md
+%doc %{_datadir}/doc/lincity-ng/BUILD_OPTIONS.md
+%doc %{_datadir}/doc/lincity-ng/DEPENDENCIES.md
+%doc %{_datadir}/doc/lincity-ng/LINCITY-NG_CONFIG.md
 %license COPYING*
 %{_bindir}/%{name}
 %{_iconsdir}/hicolor/*/apps/io.github.lincity_ng.lincity-ng.png
